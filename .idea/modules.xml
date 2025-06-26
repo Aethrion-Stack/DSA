@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="ProjectModuleManager">
+    <modules>
+      <module fileurl="file://$PROJECT_DIR$/03-Array/03-Array.iml" filepath="$PROJECT_DIR$/03-Array/03-Array.iml" />
+      <module fileurl="file://$PROJECT_DIR$/04-Binary-Search/04-Binary-Search.iml" filepath="$PROJECT_DIR$/04-Binary-Search/04-Binary-Search.iml" />
+      <module fileurl="file://$PROJECT_DIR$/05-String/05-String.iml" filepath="$PROJECT_DIR$/05-String/05-String.iml" />
+      <module fileurl="file://$PROJECT_DIR$/06-LinkedList/06-LinkedList.iml" filepath="$PROJECT_DIR$/06-LinkedList/06-LinkedList.iml" />
+      <module fileurl="file://$PROJECT_DIR$/07-Recursion/07-Recursion.iml" filepath="$PROJECT_DIR$/07-Recursion/07-Recursion.iml" />
+      <module fileurl="file://$PROJECT_DIR$/09-Stacks &amp; Queues/09-Stacks &amp; Queues.iml" filepath="$PROJECT_DIR$/09-Stacks &amp; Queues/09-Stacks &amp; Queues.iml" />
+      <module fileurl="file://$PROJECT_DIR$/13-Binary Trees/13-Binary Trees.iml" filepath="$PROJECT_DIR$/13-Binary Trees/13-Binary Trees.iml" />
+      <module fileurl="file://$PROJECT_DIR$/Striver-DSA(A2Z).iml" filepath="$PROJECT_DIR$/Striver-DSA(A2Z).iml" />
+    </modules>
+  </component>
+</project>
