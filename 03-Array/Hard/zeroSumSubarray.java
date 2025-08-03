@@ -1,36 +1,47 @@
+// ✅ Approach:
+// - We use the concept of prefix sum to track the running total at each index.
+// - If the prefix sum becomes 0, the subarray from the start has zero sum.
+// - If a prefix sum repeats, it means the elements between the previous index and the current index have a sum of 0.
+// - Use a HashMap to store the first occurrence of each prefix sum.
+// - Calculate and update the max length of such subarrays accordingly.
 
-  // OPtimal Approach
 import java.util.HashMap;
-
+import java.util.Map;
+// TC O(n)
 class Solution {
-    public int maxLen(int A[]) {
-        int n = A.length;
-        HashMap<Integer, Integer> mpp = new HashMap<>();
-        
-        int maxi = 0;  // Maximum length of subarray with sum 0
-        int sum = 0;   // Cumulative sum
-        
-        // Iterate through the array
+    public int maxLen(int[] nums) {
+        // Map to store (prefixSum -> first index where it occurred)
+        Map<Integer, Integer> prefixSum = new HashMap<>();
+
+        int n = nums.length;
+        int maxLength = 0; // Stores the length of the longest subarray with sum 0
+        int total = 0;     // Running prefix sum
+
         for (int i = 0; i < n; i++) {
-            sum += A[i];
-            
-            // If sum is zero, update the maximum length
-            if (sum == 0) {
-                maxi = i + 1;
+            total += nums[i]; // Update prefix sum
+
+            // Case 1: If total is 0, then subarray from 0 to i has sum 0
+            if (total == 0) {
+                maxLength = i + 1; // Update maxLength
+            }
+
+            // Case 2: If this prefix sum was seen before
+            if (prefixSum.containsKey(total)) {
+                // Get the previous index where the same sum occurred
+                int prevIndex = prefixSum.get(total);
+                // Calculate the length of subarray with sum 0
+                // prevIndex - i + 1,  will give a negative or incorrect length of the subarray.
+                maxLength = Math.max(maxLength, i - prevIndex);  
             } else {
-                // Check if sum has been seen before
-                if (mpp.containsKey(sum)) {
-                    maxi = Math.max(maxi, i - mpp.get(sum));
-                } else {
-                    // Store the first occurrence of the sum
-                    mpp.put(sum, i);
-                }
+                // Store the first occurrence of this total
+                prefixSum.put(total, i);
             }
         }
-        
-        return maxi;
+
+        return maxLength; // Return the maximum length found
     }
 }
+
 
 public class zeroSumSubarray {
     public static void main(String[] args) {

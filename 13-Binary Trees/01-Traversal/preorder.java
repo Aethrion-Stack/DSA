@@ -4,7 +4,7 @@ import java.util.List;
 
 // Definition for a binary tree node.
 class TreeNode {
-    int val;
+    int val; // data
     TreeNode left;
     TreeNode right;
 

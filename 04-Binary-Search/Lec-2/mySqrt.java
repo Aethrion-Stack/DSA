@@ -1,3 +1,13 @@
+// 1. Define low and high as the range of possible answers
+// 2. While low <= high:
+//      a. Compute mid = (low + high) / 2
+//      b. If mid satisfies the condition → store mid as a potential answer
+//         - If looking for maximum valid answer → move right (low = mid + 1)
+//         - If looking for minimum valid answer → move left (high = mid - 1)
+//      c. If mid doesn't satisfy → eliminate that half
+// 3. Return the best valid answer (stored in a variable)
+
+
 // Using Binary Search
 class Solution {
     public int mySqrt(int x) {
@@ -5,8 +15,8 @@ class Solution {
         // Binary search on the answers:
         while (low <= high) {
             long mid = (low + high) / 2;
-            long val = mid * mid;
-            if (val <= (long)(x)) {
+            long midSquared = mid * mid;
+            if (midSquared <= (long)(x)) {
                 // eliminate the left half:
                 low = (int)(mid + 1);
             } else {

@@ -12,11 +12,11 @@ class TreeNode {
 
 class Solution4 {
     public boolean isSameTree(TreeNode p, TreeNode q) {
-        // If both trees are empty, they are identical
+        // Base Case 1: If both trees are empty, they are identical
         if (p == null && q == null) {
             return true;
         }
-        // If one of them is empty, they are not identical
+        // Base Case 2: If one of them is empty, they are not identical
         if (p == null || q == null) {
             return false;
         }

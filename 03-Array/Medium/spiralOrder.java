@@ -1,53 +1,56 @@
 import java.util.ArrayList;
 import java.util.List;
-
+/* Approach:
+     Step 1:Use four boundaries: top, bottom, left, right to track the layer you're traversing.
+     Step 2:Traverse in 4 directions (right → down → left → up), updating the boundaries
+            after each direction,and repeat until all elements are visited.
+ */
 class Solution {
     public List<Integer> spiralOrder(int[][] matrix) {
-        
-        // Define ans list to store the result.
-        List<Integer> ans = new ArrayList<>();
-        
-        int n = matrix.length; // no. of rows
-        int m = matrix[0].length; // no. of columns
-        
-        // Initialize the pointers required for traversal.
-        int top = 0, left = 0, bottom = n - 1, right = m - 1;
+        List<Integer> result = new ArrayList<>();
 
-        // Loop until all elements are traversed.
+        // Step 1: Initialize the four boundaries
+        int top = 0;
+        int bottom = matrix.length - 1;
+        int left = 0;
+        int right = matrix[0].length - 1;
+
+        // Step 2: Traverse the matrix in spiral order
         while (top <= bottom && left <= right) {
 
-            // For moving left to right
+            // ➡ Traverse from Left to Right
             for (int i = left; i <= right; i++) {
-                ans.add(matrix[top][i]);
+                result.add(matrix[top][i]);
             }
-            top++; // Move the top boundary down.
+            top++; // Move top boundary down
 
-            // For moving top to bottom.
+            // ⬇ Traverse from Top to Bottom
             for (int i = top; i <= bottom; i++) {
-                ans.add(matrix[i][right]);
+                result.add(matrix[i][right]);
             }
-            right--; // Move the right boundary left.
+            right--; // Move right boundary left
 
-            // For moving right to left.
+            // ⬅ Traverse from Right to Left (only if top ≤ bottom)
             if (top <= bottom) {
                 for (int i = right; i >= left; i--) {
-                    ans.add(matrix[bottom][i]);
+                    result.add(matrix[bottom][i]);
                 }
-                bottom--; // Move the bottom boundary up.
+                bottom--; // Move bottom boundary up
             }
 
-            // For moving bottom to top.
+            // ⬆ Traverse from Bottom to Top (only if left ≤ right)
             if (left <= right) {
                 for (int i = bottom; i >= top; i--) {
-                    ans.add(matrix[i][left]);
+                    result.add(matrix[i][left]);
                 }
-                left++; // Move the left boundary right.
+                left++; // Move left boundary right
             }
         }
 
-        return ans;
+        return result;
     }
 }
+
 
 public class spiralOrder {
     public static void main(String[] args) {

@@ -1,4 +1,9 @@
- // Better Solution
+/*  
+  Revision Summary (for quick memory):
+Step 1: Detect and mark all rows and columns that need to be zeroed.
+Step 2: Update all relevant cells to 0 based on the markings 
+*/
+ // Optimal Solution (TC 1ms)
 class Solution {
     public void setZeroes(int[][] matrix) {
         int n = matrix.length;        // Number of rows

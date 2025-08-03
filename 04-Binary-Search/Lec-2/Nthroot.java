@@ -1,37 +1,34 @@
+
+
+// Written by me TC: O(nlogn)
 class Solution {
-    public static int multiply(int mid, int n, int m) {
-        long ans = 1;
-        for (int i = 1; i <= n; i++) {
-            ans = ans * mid;
-            if (ans > m) { // Early exit if ans exceeds m to prevent overflow.
-                return 2;
-            }
-        }
-        if (ans == m) return 1;
-        else if (ans < m) return 0;
-        else return 2;
-    }
-
-    public static int NthRoot(int n, int m) {
+    public int NthRoot(int N, int M) {
         int low = 1;
-        int high = m;
-
+        int high = M;
+        
         while (low <= high) {
             int mid = (low + high) / 2;
-            int midN = multiply(mid, n, m);
-
-            if (midN == 1) {
-                return mid;
-            } else if (midN == 0) {
-                low = mid + 1;
-            } else {
-                high = mid - 1;
-            }
+            long power = power(mid, N);
+            
+            if (power == M) return mid;
+            else if (power < M) low = mid + 1;
+            else high = mid - 1;
         }
 
-        return -1; // If no integer root found.
+        return -1; // If no integer Nth root found
+    }
+
+    // Fast power function with overflow check
+    private long power(int base, int exp) {
+        long result = 1;
+        for (int i = 0; i < exp; i++) {
+            result *= base;
+            if (result > Integer.MAX_VALUE) return Long.MAX_VALUE;
+        }
+        return result;
     }
 }
+
 
 public class Nthroot {
     public static void main(String[] args) {
@@ -40,3 +37,22 @@ public class Nthroot {
         System.out.println("The answer is: " + ans);
     }
 }
+/*
+class Solution1 {
+    public int NthRoot(int N, int M) {
+        int low = 1;
+        int high = M;
+
+        while (low <= high) {
+            int mid = (low + high) / 2;
+            long NthRoot = (long)Math.pow(mid, N);  // Using Math.pow()
+
+            if (NthRoot == M) return mid;
+            else if (NthRoot < M) low = mid + 1;
+            else high = mid - 1;
+        }
+
+        return -1; // If no integer Nth root found
+    }
+}
+ */

@@ -1,38 +1,33 @@
-/*
+
     // Better Approach
- * import java.util.ArrayList;
+import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
-
+// TC O(n)
 class Solution {
     public List<Integer> majorityElement(int[] nums) {
+        // Create a HashMap to store the frequency of each number
+        HashMap<Integer, Integer> freq = new HashMap<>();
+
+        // List to store elements that appear more than n/3 times
+        List<Integer> result = new ArrayList<>();
+
         int n = nums.length;
-        ArrayList<Integer> ls = new ArrayList<>(); 
 
-        HashMap<Integer, Integer> map = new HashMap<>();
+        // Count frequency of each element
+        for (int num : nums) {
+            freq.put(num, freq.getOrDefault(num, 0) + 1); // Increase frequency count
 
-        // Calculate the threshold
-        int min = n / 3;
-
-        // Count the occurrences of each element in the array
-        for (int i = 0; i < n; i++) {
-            int value = map.getOrDefault(nums[i], 0);
-            map.put(nums[i], value + 1);
-
-            // If the element occurs more than n/3 times and isn't already in the list, add it
-            if (map.get(nums[i]) > min && !ls.contains(nums[i])) {
-                ls.add(nums[i]);
-            }
-
-            // Stop if we already have 2 elements (since there can be at most 2 elements appearing more than n/3 times)
-            if (ls.size() == 2) {
-                break;
+            // If the current number appears more than n/3 times and is not already in result, add it
+            if (freq.get(num) > n / 3 && !result.contains(num)) {
+                result.add(num);
             }
         }
-        return ls;
+
+        // Return the list of majority elements (appearing more than n/3 times)
+        return result;
     }
 }
-
 public class majorityElement2 {
     public static void main(String[] args) {
         Solution sol = new Solution();
@@ -49,7 +44,7 @@ public class majorityElement2 {
     }
 }
 
- */
+
 
 
 

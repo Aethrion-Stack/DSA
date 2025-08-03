@@ -1,26 +1,44 @@
  
 /* This code is correct */
 
-// Optimal Approach
+// Optimal Approach (TC O(n) , 0ms)
 class Solution {
     public int maxProduct(int[] nums) {
         int n = nums.length;
-        int prefix = 1,suffix = 1;
-        int max = Integer.MIN_VALUE;
 
-        for (int i = 0; i < nums.length; i++) {
-            
-            if (prefix == 0) prefix =1;
-            if (suffix == 0) suffix =1;
+        // Initialize maxProduct with the first element of the array
+        int maxProduct = nums[0];
+        
+        int product = 1; // Initialize product for forward traversal
 
-            prefix =prefix * nums[i];
-            suffix =suffix * nums[n-i-1];
+        // Forward pass: Traverse left to right
+        for (int i = 0; i < n; i++) {
+            product *= nums[i]; // Multiply running product with current element
+            maxProduct = Math.max(maxProduct, product); // Update max product if needed
 
-            max = Math.max(max, Math.max(prefix,suffix));
+            // If product becomes zero, reset to 1
+            // This is because multiplying with zero breaks the subarray
+            if (product == 0) product = 1;
         }
-        return max;
+
+        // Reset product for backward pass
+        product = 1;
+
+        // Backward pass: Traverse right to left
+        // This handles cases where large product subarray is formed from the end
+        for (int i = n - 1; i >= 0; i--) {
+            product *= nums[i]; // Multiply running product
+            maxProduct = Math.max(maxProduct, product); // Update max product if needed
+
+            // Reset product to 1 if zero encountered
+            if (product == 0) product = 1;
+        }
+
+        // Return the maximum product found
+        return maxProduct;
     }
 }
+
 
 public class maxProduct{
     public static void main(String[] args) {

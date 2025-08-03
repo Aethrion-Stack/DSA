@@ -1,50 +1,79 @@
 
-
+// Always use this approach while solving problems of threeSum and fourSum
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-
+// TC O(n2)
 class Solution {
+    /**
+     *  Approach:
+     * 3. Optimal Strategy (Sort + Two Pointers)
+     * Time Complexity: O(n²)
+     * 
+     * 🔹 Steps:
+     * 1. Sort the array.
+     * 2. Fix one element (at index i) and use two pointers (left = i+1, right = n-1) 
+     *    to find pairs such that arr[i] + arr[left] + arr[right] == 0
+     * 3. If the sum == 0 → add to result.
+     *    If sum < 0 → move left++ (need a bigger value).
+     *    If sum > 0 → move right-- (need a smaller value).
+     * 4. Skip duplicates for all positions: i, left, and right to ensure only unique triplets.
+     * 
+     * 🔥 Key Notes:
+     * - Sorting helps in both two-pointer logic and easy duplicate detection.
+     * - Skip duplicates using: 
+     *      - `if (i > 0 && arr[i] == arr[i - 1]) continue;`
+     *      - After adding a triplet, skip duplicate `left` and `right` values.
+     */
+
     public List<List<Integer>> threeSum(int[] arr) {
-        List<List<Integer>> ans = new ArrayList<>();
-        Arrays.sort(arr); // Sort the array to use the two-pointer technique
-        int  n = arr.length;
+        List<List<Integer>> ls = new ArrayList<>();
+        Arrays.sort(arr); // Step 1: Sort the array
 
-        for (int i = 0; i < n; i++) {
-            // Remove duplicates for the first element
-            if (i != 0 && arr[i] == arr[i - 1]) continue;
+        int n = arr.length;
 
-            // Two pointers
-            int j = i + 1;
-            int k = arr.length - 1;
-            while (j < k) {
-                int sum = arr[i] + arr[j] + arr[k];
-                if (sum < 0) {
-                    j++; // Move the left pointer to the right
-                } else if (sum > 0) {
-                    k--; // Move the right pointer to the left
+        // Step 2: Fix the first number and find the other two using two pointers
+        for (int i = 0; i < n - 2; i++) {
+            //  Skip duplicate i to avoid repeating the same triplet starting value
+            if (i > 0 && arr[i] == arr[i - 1]) continue;
+
+            int left = i + 1, right = n - 1;
+
+            // Step 3: Use two-pointer to find pairs for arr[i]
+            while (left < right) {
+                int sum = arr[i] + arr[left] + arr[right];
+
+                if (sum == 0) {
+                    //  Found a valid triplet
+                    ls.add(Arrays.asList(arr[i], arr[left], arr[right]));
+
+                    left++;
+                    right--;
+
+                    // Skip duplicate values for left pointer
+                    while (left < right && arr[left] == arr[left - 1]) left++;
+
+                    // Skip duplicate values for right pointer
+                    while (left < right && arr[right] == arr[right + 1]) right--;
+
+                } else if (sum < 0) {
+                    // Need a larger value → move left pointer
+                    left++;
                 } else {
-                    List<Integer> temp = Arrays.asList(arr[i], arr[j], arr[k]);
-                    ans.add(temp);
-                    j++;
-                    k--;
-                    // Skip duplicates for the second element
-                    while (j < k && arr[j] == arr[j - 1]) j++;
-                    // Skip duplicates for the third element
-                    while (j < k && arr[k] == arr[k + 1]) k--;
+                    // Need a smaller value → move right pointer
+                    right--;
                 }
             }
         }
 
-        return ans; // Return the list of unique triplets
+        return ls; // Return the list of unique triplets
     }
 }
-
 public class threeSum {
     public static void main(String[] args) {
         // Example input array
         int[] arr = { -1, 0, 1, 2, -1, -4 };
-        
+
         // Create an instance of the Solution class
         Solution solution = new Solution();
 
@@ -54,14 +83,16 @@ public class threeSum {
         // Print the resulting triplets
         for (List<Integer> triplet : ans) {
             System.out.print("[");
-            for (Integer num : triplet) {
-                System.out.print(num + " "); // Print each number in the triplet
+            for (int i = 0; i < triplet.size(); i++) {
+                System.out.print(triplet.get(i));
+                if (i < triplet.size() - 1) System.out.print(", ");
             }
             System.out.print("] ");
         }
-        System.out.println(); // Print a newline after all triplets
+        System.out.println(); // Newline after all triplets
     }
 }
+
 
 /*
   Better Approach

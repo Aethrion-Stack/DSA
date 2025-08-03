@@ -177,6 +177,28 @@ Use this for **revision** and **quick pattern recognition** during problem solvi
 - Increment ranges in O(1)
 
 ---
+## ✅ 12. 🔥 Modified Merge Sort Pattern
+**Use When:** Count pairs or relationships across subarrays like inversions, reverse pairs, etc.
+
+### 🔍 How to Use
+- Use the merge sort divide-and-conquer framework.
+- Count "cross-pairs" during merge step.
+
+### 🧠 Why It's Powerful
+- Converts O(n²) brute-force solutions to O(n log n)
+- Often used in competitive programming and advanced DSA
+
+### 📌 Use Case Examples:
+| Problem | Count Condition | Time |
+|--------|----------------|------|
+| Inversions | `arr[i] > arr[j] && i < j` | O(n log n) |
+| Reverse Pairs | `arr[i] > 2 * arr[j]` | O(n log n) |
+| Count smaller after self | Sorted merges | O(n log n) |
+
+### 🔗 Example Problems
+- GFG: Count Inversions
+- LeetCode 493: Reverse Pairs
+
 
 ## ✅ BONUS: Matrix as 2D Array (Extended Array Logic)
 - Spiral traversal  
@@ -190,7 +212,3 @@ Use this for **revision** and **quick pattern recognition** during problem solvi
 - Identify pattern → Write template → Modify for conditions  
 - Keep a cheat sheet of template codes  
 - Always dry-run on edge cases!
-
----
-
-Let me know if you'd like to expand this into a Markdown-based notes app, cheatsheet, or printable PDF.
