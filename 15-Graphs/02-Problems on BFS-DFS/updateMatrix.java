@@ -34,7 +34,7 @@ class Solution6 {
             int row = current[0];            // Current row
             int col = current[1];            // Current column
             int distance = current[2];       // Distance from nearest 0
-
+           
             dist[row][col] = distance;       // Store the distance in the output matrix
 
             // Step 4: Explore all 4 adjacent directions from the current cell
