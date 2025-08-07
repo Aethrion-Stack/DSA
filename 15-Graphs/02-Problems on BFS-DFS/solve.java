@@ -55,7 +55,7 @@ class Solution8 {
         int rows = board.length;
         int cols = board[0].length;
 
-         // 🔒 Base condition to stop recursion:
+    // 🔒 Base condition to stop recursion:
     // ------------------------------------
     // We return (stop DFS) if any of these is true:
     //
@@ -74,7 +74,7 @@ class Solution8 {
 
         // 4 directions: up, right, down, left
 
-     // 🔄 Recursively call DFS in all 4 directions to find other connected 'O's:
+    // 🔄 Recursively call DFS in all 4 directions to find other connected 'O's:
     // ------------------------------------------------------------------------
     // Up:    row - 1
     // Down:  row + 1
