@@ -19,8 +19,9 @@ class Solution14 {
     // 🔹 DFS method to detect cycle in directed graph
     public boolean dfs(int startNode, int[] vis, int[] pathVisited, List<List<Integer>> adj) {
         vis[startNode] = 1;          // Mark current node as visited
+                                     // vis[] = "Have I visited this node ever before?"
         pathVisited[startNode] = 1;  // Mark current node in the recursion stack (path)
-
+                                     // pathVisited[] = "Is this node currently in my ongoing DFS path (recursion call)?"
         // Traverse all adjacent nodes
         for (int adjNode : adj.get(startNode)) {
             if (vis[adjNode] == 0) { // If adjacent node is not visited
@@ -29,8 +30,8 @@ class Solution14 {
                 }
             }
             // If adjacent node is already in the recursion stack → cycle detected
-            else if (pathVisited[adjNode] == 1) {
-                return true;
+            else if (pathVisited[adjNode] == 1) {  // This steps get executed when we find vis[adjNode] == 1
+                return true;                       // When both are equal to 1 then a cycle exists
             }
         }
 
