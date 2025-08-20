@@ -56,3 +56,45 @@ class Solution8 {
         return ans == Integer.MAX_VALUE ? -1 : ans;
     }
 }
+
+
+/* 
+class Solution8 {
+    public int findCheapestPrice(int n, int[][] flights, int src, int dst, int k) {
+        // Build adjacency list
+        List<List<int[]>> adj = new ArrayList<>();
+        for (int i = 0; i < n; i++) adj.add(new ArrayList<>());
+        for (int[] f : flights) {
+            adj.get(f[0]).add(new int[]{f[1], f[2]});
+        }
+
+        // Min-heap: {cost, node, stops}
+        PriorityQueue<int[]> pq = new PriorityQueue<>((a, b) -> a[0] - b[0]);
+        pq.offer(new int[]{0, src, 0}); 
+
+        int[][] dist = new int[n][k + 2];
+        for (int i = 0; i < n; i++) Arrays.fill(dist[i], Integer.MAX_VALUE);
+        dist[src][0] = 0;
+
+        while (!pq.isEmpty()) {
+            int[] cur = pq.poll();
+            int cost = cur[0], node = cur[1], stops = cur[2];
+
+            if (node == dst) return cost;
+            if (stops > k) continue;
+
+            for (int[] edge : adj.get(node)) {
+                int next = edge[0], price = edge[1];
+                int newCost = cost + price;
+
+                if (newCost < dist[next][stops + 1]) {
+                    dist[next][stops + 1] = newCost;
+                    pq.offer(new int[]{newCost, next, stops + 1});
+                }
+            }
+        }
+
+        return -1;
+    }
+}
+ */
