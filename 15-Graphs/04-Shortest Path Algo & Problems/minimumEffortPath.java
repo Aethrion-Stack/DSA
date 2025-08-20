@@ -18,6 +18,9 @@ class Solution7 {
         pq.offer(new int[]{0, 0, 0});
         dist[0][0] = 0;
 
+        // Visited matrix to skip already finalized nodes
+        boolean[][] visited = new boolean[n][m];
+
         // Directions for moving in 4 directions (right, left, up, down)
         int[][] directions = {
             {0,1},   // right
@@ -32,6 +35,10 @@ class Solution7 {
             int effort = cur[0];
             int r = cur[1];
             int c = cur[2];
+
+            // If already visited, skip
+            if (visited[r][c]) continue;
+            visited[r][c] = true;
 
             // If we've reached the bottom-right cell, return the minimum effort
             if (r == n-1 && c == m-1) {
