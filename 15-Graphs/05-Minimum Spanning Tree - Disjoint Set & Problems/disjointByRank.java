@@ -1,3 +1,69 @@
+/**
+ * Concept of Disjoint Set by Rank
+ *
+ * In Union-Find, when we merge two sets, the height of the tree can grow,
+ * which may slow down future find operations.
+ *
+ * Rank is used as a heuristic to control this growth.
+ * The rank of a node is an approximation of the height (depth) of 
+ * the tree rooted at that node.
+ *
+ * Rules applied:
+ *
+ * 1. Union by Rank:
+ *    - Always attach the smaller rank tree under the larger rank tree.
+ *    - This ensures the overall height of the resulting tree 
+ *      does not increase unnecessarily.
+ *
+ *    Example:
+ *    - If rank[pu] < rank[pv] → attach pu under pv.
+ *    - If rank[pu] > rank[pv] → attach pv under pu.
+ *    - If rank[pu] == rank[pv] → attach one under the other,
+ *      and increase the rank of the new root by 1.
+ *
+ * 2. Path Compression in Find:
+ *    - Whenever you call find(u), directly connect u to its ultimate parent.
+ *    - This flattens the structure, making future finds very fast.
+ *
+ * Complexity:
+ * - Due to union by rank + path compression, 
+ *   the operations are almost constant time:
+ *   O(α(n)), where α is the inverse Ackermann function
+ *   (grows extremely slowly, practically ≤ 4 for all real-world n).
+ */
+
+/**
+ * ---------------- Disjoint Set by Rank ----------------
+ * Algorithm For Disjoint Set Union (Union by Rank + Path Compression)
+ *
+ * Step 1: Initialization
+ * - Create two arrays:
+ *   -> parent[i]: stores the parent (or representative) of each node.
+ *   -> rank[i]: stores the rank (approximate height) of the tree rooted at i.
+ * - Initially, each node is its own parent (self parent).
+ * - Rank of each node is initialized to 0.
+ *
+ * Step 2: Find with Path Compression
+ * - To find the ultimate parent of a node u:
+ *   -> If parent[u] == u, then u is the ultimate parent.
+ *   -> Otherwise, recursively find the parent and update parent[u]
+ *      (path compression), so that future queries are faster.
+ *
+ * Step 3: Union by Rank
+ * - To merge two sets (u, v):
+ *   -> Find the ultimate parents pu and pv of u and v.
+ *   -> If pu == pv, they are already in the same set (do nothing).
+ *   -> Otherwise, compare rank[pu] and rank[pv]:
+ *      * Attach the tree with smaller rank under the tree with larger rank.
+ *      * If ranks are equal, attach one under the other and increase the rank of the new root by 1.
+ *
+ * Step 4: Application (Connected Components in a Graph)
+ * - Start with n components (every node is its own component).
+ * - For every edge (u, v):
+ *   -> If union(u, v) succeeds (two sets merged), decrease the component count.
+ * - Final answer = number of connected components.
+ */
+
 class DisjointSet {
     int[] parent;
     int[] rank;
