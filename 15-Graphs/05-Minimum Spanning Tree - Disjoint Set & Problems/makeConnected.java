@@ -40,24 +40,31 @@ class DisjointSet {
 class Solution5 {
     public int makeConnected(int n, int[][] connections) {
         DisjointSet ds = new DisjointSet(n);
-        int components = n;
-        int extraEdges = 0;
 
+        int components = n;   // Initially, we assume every node is its own component
+        int extraEdges = 0;   // To count redundant edges
+
+        // Process each connection (edge)
         for (int[] edge : connections) {
             int a = edge[0];
             int b = edge[1];
 
+            // If union is successful, two components merged → decrease count
             if (ds.unionByRank(a, b)) { 
-                components--; // merged successfully --> So 1 component gets reduced
+                components--;
             } else {
-                extraEdges++; // redundant edge
+                // If not merged, edge was redundant (already connected)
+                extraEdges++;
             }
         }
 
+        // To connect all components, we need (components - 1) edges
         int needed = components - 1;
+
+        // If we have enough extra (redundant) edges, we can reuse them to connect components
         if (extraEdges >= needed) {
-            return needed;
+            return needed; // Minimum number of operations
         }
-        return -1;
+        return -1; // Not enough cables to connect all computers
     }
 }
