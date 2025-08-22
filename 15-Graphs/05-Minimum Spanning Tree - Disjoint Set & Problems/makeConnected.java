@@ -47,8 +47,8 @@ class Solution5 {
             int a = edge[0];
             int b = edge[1];
 
-            if (ds.unionByRank(a, b)) {
-                components--; // merged successfully
+            if (ds.unionByRank(a, b)) { 
+                components--; // merged successfully --> So 1 component gets reduced
             } else {
                 extraEdges++; // redundant edge
             }
