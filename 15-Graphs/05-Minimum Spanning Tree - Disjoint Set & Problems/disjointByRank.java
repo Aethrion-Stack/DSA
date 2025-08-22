@@ -92,11 +92,13 @@ class DisjointSet {
 
         if (pu == pv) return false; // already connected
 
-        if (rank[pu] < rank[pv]) {
+        // rank[x] represents the approximate height of the tree with root x.
+
+        if (rank[pu] < rank[pv]) { // If pv’s tree is taller → attach pu’s tree under pv.
             parent[pu] = pv;
-        } else if (rank[pu] > rank[pv]) {
+        } else if (rank[pu] > rank[pv]) { // If pu’s tree is taller → attach pv’s tree under pu.
             parent[pv] = pu;
-        } else {
+        } else {       // If both are equal height → attach one to the other (say pv under pu) and increase the new root’s rank by 1 (since height increases).
             parent[pv] = pu;
             rank[pu]++;
         }
