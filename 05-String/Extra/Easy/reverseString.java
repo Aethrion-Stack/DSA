@@ -1,3 +1,4 @@
+package Easy;
 /**
  * 344. Reverse String
  * 

@@ -1,3 +1,4 @@
+package Easy;
 /**
  * 383. Ransom Note
  *
