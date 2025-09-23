@@ -36,6 +36,50 @@ Explanation: Valid words: "alice", "and", "bob", "are", "playing".
 
 class Solution15 {
     public int countValidWords(String sentence) {
-        
+        String[] tokens = sentence.trim().split("\\s+");
+        int validCount = 0;
+
+        for (String token : tokens) {
+            if (token.isEmpty()) continue;
+            if (isValid(token)) validCount++;
+        }
+
+        return validCount;
+    }
+
+    public boolean isValid(String token) {
+        int hyphenCount = 0;
+        int punctuationCount = 0;
+
+        char[] chars = token.toCharArray();
+        for (int i = 0; i < chars.length; i++) {
+            char c = chars[i];
+
+            // 1. No digits
+            if (Character.isDigit(c)) return false;
+
+            // 2. Hyphen check
+            if (c == '-') {
+                hyphenCount++;
+                if (hyphenCount > 1) return false;
+
+                // Hyphen cannot be at start or end
+                if (i == 0 || i == chars.length - 1) return false;
+
+                // Must be surrounded by lowercase letters
+                if (!Character.isLowerCase(chars[i - 1]) || 
+                    !Character.isLowerCase(chars[i + 1])) return false;
+            }
+
+            // 3. Punctuation check
+            if (c == '!' || c == '.' || c == ',') {
+                // Must be at the end of token
+                if (i != chars.length - 1) return false;
+                punctuationCount++;
+                if (punctuationCount > 1) return false;
+            }
+        }
+
+        return true; // all checks passed
     }
 }
