@@ -26,22 +26,30 @@ The answer is guaranteed to fit within a 32-bit integer, i.e., answer <= 2^31 - 
 
 class Solution01 {
     public int tribonacci(int n) {
-        
-        if(n == 0 ) return 0;
-        if(n == 1 ) return 1;
-        if(n == 2 ) return 1;
+        // Base cases
+        if (n == 0) return 0; // T0
+        if (n == 1) return 1; // T1
+        if (n == 2) return 1; // T2
 
+        // Initialize the first three numbers of the Tribonacci sequence
         int T0 = 0;
         int T1 = 1;
         int T2 = 1;
 
+        // Variable to store current Tribonacci number
         int current = 0;
+
+        // Compute from T3 up to Tn
         for (int i = 3; i <= n; i++) {
-            current = T0 + T1 + T2; // sum of previous three terms
-            T0 = T1; // shift
+            current = T0 + T1 + T2; // Tn = Tn-1 + Tn-2 + Tn-3
+
+            // Shift values for the next iteration
+            T0 = T1;
             T1 = T2;
             T2 = current;
         }
-        return current;
+
+        // T2 always holds the latest Tribonacci number after the loop
+        return T2;
     }
 }
