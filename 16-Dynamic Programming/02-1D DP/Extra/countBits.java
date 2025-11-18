@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 /**
  * 338. Counting Bits
  * 
@@ -90,3 +91,10 @@ class Solution10 {
         return dp;
     }
 }
+=======
+class Solution10 {
+    public int[] countBits(int n) {
+        
+    }
+}
+>>>>>>> 894e6aa449aeb8dff16e7dfc936f58c21c34d0a2
