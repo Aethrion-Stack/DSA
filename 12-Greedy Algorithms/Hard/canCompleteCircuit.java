@@ -4,7 +4,7 @@ class Solution04 {
         int totalGas = 0;
         int totalCost = 0;
 
-        // Compute total gas and total cost to check feasibility
+        // Compute total gas and total cost to check feasibility 
         for (int i = 0; i < gas.length; i++) {
             totalGas += gas[i];
             totalCost += cost[i];
