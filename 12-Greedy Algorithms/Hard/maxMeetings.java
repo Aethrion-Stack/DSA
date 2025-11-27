@@ -21,7 +21,7 @@ class Solution06 {
             int endTime = m[1];
 
             // If the meeting starts after the last selected meeting finishes,
-            // we can safely include it
+            // we can safely include it 
             if (startTime > finishTime) {
                 countMeeting++;
 
