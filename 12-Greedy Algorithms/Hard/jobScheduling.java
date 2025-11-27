@@ -6,7 +6,7 @@ class Solution05 {
         // sort jobs by profit in descending order
         Arrays.sort(Jobs, (a, b) -> b[2] - a[2]);
 
-        // find maximum deadline
+        // find maximum deadline 
         int maxDeadline = 0;
         for (int[] job : Jobs) {
             maxDeadline = Math.max(maxDeadline, job[1]);
